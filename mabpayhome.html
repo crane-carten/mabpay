@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="icon" type="image/webp" href="https://www.mabbank.com/wp-content/themes/mab/favicon.png"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAB Pay - Seamless Payment Integrations</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<!-- 1. TOP NAVIGATION BAR -->
+<header class="navbar">
+    <div class="nav-container">
+        <a href="/" class="logo">
+            <img src="https://www.mabbank.com/wp-content/uploads/2024/01/MAB-Logo.png" alt="MAB Pay Logo" class="logo-img">
+        </a>
+
+        <nav class="nav-links">
+            <a href="#" class="active">Home</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Updates <span class="arrow">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="#">Announcements</a>
+                    <a href="#">How to Videos</a>
+                    <a href="#">Limit &amp; Fees</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Products <span class="arrow">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="#">MMQR</a>
+                    <a href="#">MAB PAY Market</a>
+                    <a href="#">Mini App</a>
+                    <a href="#">Mini Game</a>
+                    <a href="#">MAB Pay Lending</a>
+                </div>
+            </div>
+            <a href="#">Promotions</a>
+            <a href="#">Partner With Us</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Others <span class="arrow">▾</span></a>
+                <div class="dropdown-menu">
+                    <a href="#about-us">About Us</a>
+                    <a href="#features">Features</a>
+                    <a href="#self-registration">Self Registration</a>
+                    <div class="dropdown-group">
+                        <a href="#" class="group-header">Portal Logins ▾</a>
+                        <a href="#" class="sub-link">Payroll Portal</a>
+                        <a href="#" class="sub-link">Partner Portal</a>
+                    </div>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="lang-switch">
+                <span class="active-lang">ENG</span>
+                <span>MM</span>
+            </div>
+            <button id="get-app-btn" class="btn-outline" type="button">Get MAB Pay</button>
+            <button id="portal-btn" class="btn-solid" type="button">MAB Market</button>
+        </div>
+    </div>
+</header>
+
+<!-- 2. HERO BANNER SECTION -->
+<section class="hero">
+    <div class="hero-left">
+        <h1 th:text="${heroTitle}">MAB Pay</h1>
+        <p class="hero-sub">and</p>
+        <h2 th:text="${heroSubtitle}">Seamless Payment Integrations</h2>
+    </div>
+
+    <div class="hero-divider"></div>
+    <div class="hero-right">
+        <div class="qr-showcase-card">
+            <div class="qr-header">Scan the <strong>MMQR</strong> here</div>
+            <div class="qr-placeholder">
+                <div class="qr-grid"></div>
+            </div>
+            <div class="qr-footer">MAB MERCHANT OUTLET</div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. ABOUT US SECTION -->
+<section id="about-us" class="about-section">
+    <div class="about-container">
+        <div class="about-visual">
+            <img src="https://niveditainfosys.com/wp-content/uploads/2023/12/Mobile-Application.webp"
+                 alt="MAB Pay Mobile Application"
+                 class="about-img">
+        </div>
+
+        <div class="about-content">
+            <h2>ABOUT US</h2>
+            <p>
+                MAB Pay brings fast, secure, and seamless digital payments to everyday life across Myanmar—from instant MMQR merchant checkouts to online transfers.
+            </p>
+            <p class="about-video-line">
+                You can learn how to use MAB PAY services in this video.
+                <a href="#" class="about-video-link">HOW TO VIDEO !!!</a>
+            </p>
+            <div class="about-actions">
+                <a href="#" class="about-btn-primary">LEARN ABOUT MAB PAY</a>
+                <a href="#" class="about-btn-secondary">VISIT MAB MARKET</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. MAB PAY FUNCTIONS / FEATURES SECTION -->
+<section id="features" class="features-section">
+    <h2 class="features-heading">OUR MAB PAY FEATURES</h2>
+    <div class="features-wrapper">
+        <button type="button" class="slider-arrow prev-arrow" aria-label="Previous features">&#8249;</button>
+
+        <div class="features-grid">
+            <!-- Card 1: Scan -->
+            <div class="feature-card">
+                <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+                        <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
+                        <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+                        <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
+                        <line x1="7" y1="12" x2="17" y2="12"/>
+                    </svg>
+                </div>
+                <h3>Scan</h3>
+                <p>Scan to make transaction easily</p>
+            </div>
+
+            <!-- Card 2: Receive -->
+            <div class="feature-card">
+                <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="6" height="6" rx="1"/>
+                        <rect x="14" y="4" width="6" height="6" rx="1"/>
+                        <rect x="4" y="14" width="6" height="6" rx="1"/>
+                        <path d="M14 14h2v2h-2zM18 14h2v6h-6v-2h4z"/>
+                    </svg>
+                </div>
+                <h3>Receive</h3>
+                <p>Unique QR to accept for any payment</p>
+            </div>
+
+            <!-- Card 3: Cash In -->
+            <div class="feature-card">
+                <div class="feature-icon-circle">
+                    <svg class="io-icon-svg" viewBox="0 0 36 36" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M26 15.5V9.5A3.5 3.5 0 0 0 22.5 6h-13A3.5 3.5 0 0 0 6 9.5v13A3.5 3.5 0 0 0 9.5 26H16"/>
+                        <path d="M16 10v12"/>
+                        <path d="M19 12.8c0-1.4-1.3-2.3-3-2.3s-3 .9-3 2.3c0 3 6 2.2 6 5.2 0 1.5-1.3 2.5-3 2.5s-3-1-3-2.5"/>
+                        <path d="M31 23.5H19.5m3.6-3.6-3.6 3.6 3.6 3.6"/>
+                    </svg>
+                </div>
+                <h3>Cash In</h3>
+                <p>
+                    Cash into your MAB Pay account via MAB Pay Merchants/Agents, MAB Bank Account, Mastercard, Visa Cards and any MPU Cards. Check the available Limit
+                    <a href="#limits" class="feature-link">here</a>.
+                </p>
+            </div>
+
+            <!-- Card 4: Cash Out -->
+            <div class="feature-card">
+                <div class="feature-icon-circle">
+                    <svg class="io-icon-svg" viewBox="0 0 36 36" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M26 15.5V9.5A3.5 3.5 0 0 0 22.5 6h-13A3.5 3.5 0 0 0 6 9.5v13A3.5 3.5 0 0 0 9.5 26H16"/>
+                        <path d="M16 10v12"/>
+                        <path d="M19 12.8c0-1.4-1.3-2.3-3-2.3s-3 .9-3 2.3c0 3 6 2.2 6 5.2 0 1.5-1.3 2.5-3 2.5s-3-1-3-2.5"/>
+                        <path d="M19.5 23.5H31m-3.6-3.6 3.6 3.6-3.6 3.6"/>
+                    </svg>
+                </div>
+                <h3>Cash Out</h3>
+                <p>
+                    Cash out from your MAB Pay account via MAB Pay Merchants/Agents, ATMs, MAB Bank Account and any MPU Cards. Check the available Limit
+                    <a href="#limits" class="feature-link">here</a>.
+                </p>
+            </div>
+
+            <!-- Card 5: Top Up -->
+            <div class="feature-card">
+                <div class="feature-icon-circle">
+                    <svg class="io-icon-svg" viewBox="0 0 38 34" width="44" height="38" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="5" width="14" height="24" rx="2.6" stroke="currentColor" stroke-width="2.2"/>
+                        <line x1="9.5" y1="8.2" x2="12.5" y2="8.2" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="11" cy="25.8" r="1.3" fill="currentColor"/>
+
+                        <path d="M11 11.2v9.6" stroke="currentColor" stroke-width="2"/>
+                        <path d="M13.2 13.5c0-1.1-.9-1.8-2.2-1.8s-2.2.7-2.2 1.8c0 2.3 4.4 1.8 4.4 4.2 0 1.2-.9 1.9-2.2 1.9s-2.2-.7-2.2-1.9" stroke="currentColor" stroke-width="2"/>
+
+                        <path d="M19 3h11.5a3.5 3.5 0 0 1 3.5 3.5v8.5a3.5 3.5 0 0 1-3.5 3.5h-6.8l-5.7 4.2 1.2-4.2H19a3.5 3.5 0 0 1-3.5-3.5V6.5A3.5 3.5 0 0 1 19 3z"
+                              fill="#FFCD00" stroke="#5A1828" stroke-width="2.2"/>
+
+                        <circle cx="21.2" cy="10.8" r="1.4" fill="#5A1828"/>
+                        <circle cx="25.2" cy="10.8" r="1.4" fill="#5A1828"/>
+                        <circle cx="29.2" cy="10.8" r="1.4" fill="#5A1828"/>
+                    </svg>
+                </div>
+                <h3>Top Up</h3>
+                <p>Top up your phone for any telecom in Myanmar anywhere by using MAB Pay</p>
+            </div>
+
+            <!-- Card 6: Transfer -->
+            <div class="feature-card">
+                <div class="feature-icon-circle">
+                    <svg class="io-icon-svg" viewBox="0 0 36 24" width="44" height="30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18" cy="12" r="8.5"/>
+                        <path d="M18 6.8v10.4"/>
+                        <path d="M20.3 9.2c0-1.1-1-1.8-2.3-1.8s-2.3.7-2.3 1.8c0 2.4 4.6 1.8 4.6 4.4 0 1.2-1 1.9-2.3 1.9s-2.3-.7-2.3-1.9"/>
+                        <path d="M6.5 12H1.5m2.8-2.8L1.5 12l2.8 2.8"/>
+                        <path d="M29.5 12h5m-2.8-2.8L34.5 12l-2.8 2.8"/>
+                    </svg>
+                </div>
+                <h3>Transfer</h3>
+                <p>Free &amp; Instant 24/7 Cash Transfers with MAB Pay</p>
+            </div>
+        </div>
+
+        <button type="button" class="slider-arrow next-arrow" aria-label="Next features">&#8250;</button>
+    </div>
+
+    <!-- PAGINATION DOTS (PAGE 1, PAGE 2, PAGE 3) -->
+    <div class="features-dots" role="tablist" aria-label="Feature pages">
+        <button type="button" class="feature-dot active" data-page="0" aria-label="Page 1" aria-selected="true"></button>
+        <button type="button" class="feature-dot" data-page="1" aria-label="Page 2" aria-selected="false"></button>
+        <button type="button" class="feature-dot" data-page="2" aria-label="Page 3" aria-selected="false"></button>
+    </div>
+</section>
+
+<!-- 5. SELF REGISTRATION GUIDE SECTION (STEPS 1 - 8) -->
+<section id="self-registration" class="reg-section">
+    <div class="reg-header">
+        <h2>SELF REGISTRATION</h2>
+        <p>You can learn more about MAB Pay's self-registration process by clicking the step numbers or "Next Step" button.</p>
+    </div>
+
+    <!-- 8-Step Horizontal Stepper -->
+    <div class="reg-stepper" role="tablist" aria-label="Self registration steps">
+        <div class="reg-step-item active" data-step="0">
+            <button type="button" class="reg-step-circle" aria-label="Step 1">1</button>
+            <span class="reg-step-label">Registration for Account Opening</span>
+        </div>
+        <div class="reg-step-item" data-step="1">
+            <button type="button" class="reg-step-circle" aria-label="Step 2">2</button>
+            <span class="reg-step-label">Agreement</span>
+        </div>
+        <div class="reg-step-item" data-step="2">
+            <button type="button" class="reg-step-circle" aria-label="Step 3">3</button>
+            <span class="reg-step-label">Verify ID</span>
+        </div>
+        <div class="reg-step-item" data-step="3">
+            <button type="button" class="reg-step-circle" aria-label="Step 4">4</button>
+            <span class="reg-step-label">Take Photo of ID Card</span>
+        </div>
+        <div class="reg-step-item" data-step="4">
+            <button type="button" class="reg-step-circle" aria-label="Step 5">5</button>
+            <span class="reg-step-label">Fill in Personal Information</span>
+        </div>
+        <div class="reg-step-item" data-step="5">
+            <button type="button" class="reg-step-circle" aria-label="Step 6">6</button>
+            <span class="reg-step-label">Type a PIN Number</span>
+        </div>
+        <div class="reg-step-item" data-step="6">
+            <button type="button" class="reg-step-circle" aria-label="Step 7">7</button>
+            <span class="reg-step-label">Re-enter PIN Number</span>
+        </div>
+        <div class="reg-step-item" data-step="7">
+            <button type="button" class="reg-step-circle" aria-label="Step 8">8</button>
+            <span class="reg-step-label">Account Registration Completion</span>
+        </div>
+    </div>
+
+    <!-- Step Body: Left Instructions + Right Phone Mockup -->
+    <div class="reg-body">
+        <div class="reg-instructions">
+            <p id="reg-step-text">
+                (Step 1) - Enter the number that you want to use for opening MAB Pay Account and enter the SMS Code that you received.
+            </p>
+            <div class="reg-nav-buttons">
+                <button type="button" id="reg-prev-btn" class="reg-btn-secondary">Back</button>
+                <button type="button" id="reg-next-btn" class="reg-btn-primary">Next Step</button>
+            </div>
+        </div>
+
+        <div class="reg-preview-column">
+            <div class="reg-phone-frame">
+                <div id="reg-phone-screen" class="reg-phone-screen"></div>
+            </div>
+            <div id="reg-sub-dots" class="reg-sub-dots" aria-hidden="true"></div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. FOOTER SECTION -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-left">
+            <a href="/" class="footer-logo">
+                <img src="https://www.mabbank.com/wp-content/uploads/2024/01/MAB-Logo.png" alt="MAB Pay Logo" class="footer-logo-img">
+            </a>
+
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="#about-us">About Us</a>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQs</a>
+                <a href="#">Media Pack</a>
+                <a href="#">Press</a>
+                <a href="#">Announcements</a>
+            </nav>
+        </div>
+
+        <div class="footer-right">
+            <a href="#" class="footer-store-badge" aria-label="Get it on Google Play">GET IT ON<br><strong>Google Play</strong></a>
+            <a href="#" class="footer-store-badge" aria-label="Download on the App Store">Download on the<br><strong>App Store</strong></a>
+            <a href="#" class="footer-social-btn" aria-label="MAB Pay on Facebook">f</a>
+        </div>
+    </div>
+</footer>
+
+<!-- GET MAB PAY MODAL -->
+<div id="download-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+        <button id="close-modal-btn" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+        <span class="modal-badge">MAB PAY APP</span>
+        <h3 id="modal-title">Get MAB Pay</h3>
+        <p class="modal-desc">Scan the QR code or download the MAB Pay app for fast, secure payments across Myanmar.</p>
+        <div class="modal-qr-box">
+            <div class="qr-grid"></div>
+        </div>
+        <div class="store-buttons">
+            <a href="#" class="store-btn">App Store</a>
+            <a href="#" class="store-btn">Google Play</a>
+        </div>
+    </div>
+</div>
+
+<!-- PRE-CHAT SUPPORT POPUP -->
+<div id="chat-popup" class="chat-popup" aria-hidden="true" role="dialog" aria-label="Customer Support Details">
+    <div class="chat-popup-header">
+        <div class="chat-popup-title-wrap">
+            <span class="chat-popup-badge">MAB</span>
+            <strong>Please Enter Your Details</strong>
+        </div>
+        <button id="close-chat-popup" class="chat-popup-close" type="button" aria-label="Close chat form">&times;</button>
+    </div>
+
+    <form id="chat-details-form" class="chat-popup-form">
+        <input type="text" class="chat-input" placeholder="First Name" aria-label="First Name" required>
+        <input type="text" class="chat-input" placeholder="Last Name" aria-label="Last Name" required>
+
+        <div class="chat-phone-row">
+            <span class="chat-phone-prefix">+95</span>
+            <input type="tel" class="chat-input chat-phone-input" placeholder="Mobile Number" aria-label="Mobile Number" required>
+        </div>
+
+        <input type="email" class="chat-input" placeholder="Email Address" aria-label="Email Address" required>
+
+        <div class="chat-popup-actions">
+            <button type="button" id="cancel-chat-popup" class="chat-btn-cancel">Cancel</button>
+            <button type="submit" class="chat-btn-submit">Chat</button>
+        </div>
+    </form>
+</div>
+
+<!-- FLOATING CHAT ICON -->
+<button id="chat-btn" class="floating-chat" type="button" title="Customer Support">💬</button>
+
+<script>
+    const getAppBtn = document.getElementById('get-app-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const downloadModal = document.getElementById('download-modal');
+
+    function openModal() {
+        if (!downloadModal) return;
+        downloadModal.classList.add('show');
+        downloadModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+        if (!downloadModal) return;
+        downloadModal.classList.remove('show');
+        downloadModal.setAttribute('aria-hidden', 'true');
+    }
+
+    if (getAppBtn) getAppBtn.addEventListener('click', openModal);
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+
+    if (downloadModal) {
+        downloadModal.addEventListener('click', (event) => {
+            if (event.target === downloadModal) {
+                closeModal();
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeModal();
+            const chatPopup = document.getElementById('chat-popup');
+            if (chatPopup) {
+                chatPopup.classList.remove('show');
+                chatPopup.setAttribute('aria-hidden', 'true');
+            }
+        }
+    });
+</script>
+
+<!-- PRE-CHAT POPUP SCRIPT -->
+<script>
+    (function () {
+        const chatBtn = document.getElementById('chat-btn');
+        const chatPopup = document.getElementById('chat-popup');
+        const closeChatBtn = document.getElementById('close-chat-popup');
+        const cancelChatBtn = document.getElementById('cancel-chat-popup');
+        const chatForm = document.getElementById('chat-details-form');
+
+        if (!chatBtn || !chatPopup) return;
+
+        function toggleChatPopup() {
+            const isOpen = chatPopup.classList.toggle('show');
+            chatPopup.setAttribute('aria-hidden', String(!isOpen));
+        }
+
+        function closeChatPopup() {
+            chatPopup.classList.remove('show');
+            chatPopup.setAttribute('aria-hidden', 'true');
+        }
+
+        chatBtn.addEventListener('click', toggleChatPopup);
+        if (closeChatBtn) closeChatBtn.addEventListener('click', closeChatPopup);
+        if (cancelChatBtn) cancelChatBtn.addEventListener('click', closeChatPopup);
+
+        if (chatForm) {
+            chatForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                closeChatPopup();
+            });
+        }
+    })();
+</script>
+
+<!-- FEATURE SLIDER AND DOTS SCRIPT (PAGES 1, 2 & 3) -->
+<script>
+    (function () {
+        const dots = document.querySelectorAll('.feature-dot');
+        const prevBtn = document.querySelector('.prev-arrow');
+        const nextBtn = document.querySelector('.next-arrow');
+        const grid = document.querySelector('.features-grid');
+        if (!dots.length || !grid) return;
+
+        const page1HTML = grid.innerHTML;
+
+        const page2Features = [
+            {
+                title: 'Official Accounts',
+                desc: 'Official accounts can be found on MAB Pay under the message page and serve as an information hub where a variety of articles can be accessed.',
+                svg: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5c2.5-1 5.5-1 8 0v14c-2.5-1-5.5-1-8 0V5z"/><path d="M22 5c-2.5-1-5.5-1-8 0v14c2.5-1 5.5-1 8 0V5z"/><circle cx="12" cy="8" r="2.2" fill="currentColor" stroke="none"/></svg>`
+            },
+            {
+                title: 'Bank Account',
+                desc: 'Link your MAB Pay account with your MAB Bank account to cash in/cash out easily. Check the available Limit <a href="#limits" class="feature-link">here</a>.',
+                svg: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="11" y2="15"/></svg>`
+            },
+            {
+                title: 'QuickPay',
+                desc: 'Make payments to merchants and monthly bills easily and conveniently from MAB Pay QuickPay Feature.',
+                svg: `<svg class="io-icon-svg" viewBox="0 0 28 24" width="36" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="16" height="16" rx="2.5"/><circle cx="13" cy="12" r="2.6"/><path d="M13 8.6v6.8"/><path d="M1 9h3.5M1 12h3.5M2 15h2.5"/></svg>`
+            },
+            {
+                title: 'Gift Card',
+                desc: 'Purchase gift cards for popular games and entertainment platforms from MAB Pay.',
+                svg: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="1.5"/><path d="M12 10v11"/><path d="M3 7h18v3H3z"/><path d="M12 7c0-2-2.5-3.5-4-2s0 2 4 2z"/><path d="M12 7c0-2 2.5-3.5 4-2s0 2-4 2z"/></svg>`
+            },
+            {
+                title: 'Bill Payment',
+                desc: 'Pay your bills with ease from anywhere. Available 24/7 so you never have to wait in line ever again.',
+                svg: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10l2 2v16l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21V3z"/><path d="M11 8v7"/><path d="M12.6 9.6c0-.8-.7-1.4-1.6-1.4s-1.6.6-1.6 1.4c0 1.7 3.2 1.3 3.2 3.1 0 .9-.7 1.5-1.6 1.5s-1.6-.6-1.6-1.5"/><line x1="9" y1="17.5" x2="15" y2="17.5"/></svg>`
+            },
+            {
+                title: 'Nearby',
+                desc: 'Find nearby Agents and Merchants all over Myanmar!',
+                svg: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a5.5 5.5 0 0 0-5.5 5.5c0 4.1 5.5 9.5 5.5 9.5s5.5-5.4 5.5-9.5A5.5 5.5 0 0 0 12 2.5z"/><circle cx="12" cy="8" r="1.8"/><path d="M5 19.5h14"/></svg>`
+            }
+        ];
+
+        const page3Features = [
+            {
+                title: 'Pattern Management',
+                desc: "Lock your MAB Pay with Pattern management for an additional set of security. Pattern Management feature is under 'My' tab in MAB Pay.",
+                svg: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2"/><circle cx="18.5" cy="12" r="2"/><circle cx="12" cy="18.5" r="2"/><circle cx="5.5" cy="12" r="2"/><line x1="13.5" y1="7" x2="17" y2="10.5"/><line x1="7.5" y1="12" x2="16.5" y2="12"/><line x1="7" y1="13.5" x2="10.5" y2="17"/></svg>`
+            },
+            {
+                title: 'PIN Management',
+                desc: "Manage your MAB Pay PIN through 'PIN Management' and NEVER share your OTP and PIN with anyone",
+                svg: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><line x1="12" y1="14" x2="12" y2="16.5"/></svg>`
+            },
+            {
+                title: 'Fingerprint & Face ID',
+                desc: 'Log into your MAB Pay or make payment with Fingerprint & Face ID.',
+                svg: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M4 16v2a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M16 20h2a2 2 0 0 0 2-2v-2"/><circle cx="12" cy="9.5" r="2.5"/><path d="M7.8 17c.6-2.2 2.2-3.3 4.2-3.3s3.6 1.1 4.2 3.3"/></svg>`
+            },
+            {
+                title: 'Change Phone Number',
+                desc: 'If you want to update your phone number or change the phone number if you lost your SIM, easily change your phone number registered with MAB Pay.',
+                svg: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.2"/><path d="M9 10.5h6l-2-2"/><path d="M15 13.5H9l2 2"/></svg>`
+            }
+        ];
+
+        const pages = [null, page2Features, page3Features];
+        const totalPages = pages.length;
+        let currentPage = 0;
+
+        function renderPage(pageIndex) {
+            currentPage = ((pageIndex % totalPages) + totalPages) % totalPages;
+
+            dots.forEach((dot, idx) => {
+                const isActive = idx === currentPage;
+                dot.classList.toggle('active', isActive);
+                dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+
+            if (currentPage === 0) {
+                grid.innerHTML = page1HTML;
+                return;
+            }
+
+            grid.innerHTML = pages[currentPage].map((item) => `
+                <div class="feature-card">
+                    <div class="feature-icon-circle">
+                        ${item.svg}
+                    </div>
+                    <h3>${item.title}</h3>
+                    <p>${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => renderPage(idx));
+        });
+
+        if (prevBtn) prevBtn.addEventListener('click', () => renderPage(currentPage - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => renderPage(currentPage + 1));
+
+        renderPage(0);
+    })();
+</script>
+
+<!-- SELF REGISTRATION STEPPER SCRIPT (STEPS 1 - 8) -->
+<script>
+    (function () {
+        const stepItems = document.querySelectorAll('.reg-step-item');
+        const stepTextEl = document.getElementById('reg-step-text');
+        const phoneScreenEl = document.getElementById('reg-phone-screen');
+        const subDotsEl = document.getElementById('reg-sub-dots');
+        const prevBtn = document.getElementById('reg-prev-btn');
+        const nextBtn = document.getElementById('reg-next-btn');
+
+        if (!stepItems.length || !stepTextEl || !phoneScreenEl) return;
+
+        let activeStep = 0;
+        let activeSubSlide = 0;
+
+        const stepsData = [
+            {
+                instruction: '(Step 1) - Enter the number that you want to use for opening MAB Pay Account and enter the SMS Code that you received.',
+                subSlides: [
+                    `
+                        <div class="phone-top-bar"><span>Language</span><strong>ENG / MM</strong></div>
+                        <div class="phone-brand-badge">MAB PAY</div>
+                        <h4 class="phone-title">Register or Login with Your Phone Number</h4>
+                        <div class="phone-input-group">
+                            <span class="phone-prefix">+95</span>
+                            <input type="text" class="phone-input" value="9" aria-label="Phone number">
+                        </div>
+                        <button type="button" class="phone-action-btn disabled" id="demo-step1-next">Next</button>
+                        <div class="phone-link-muted">Change Phone Number</div>
+                        <label class="phone-check-row">
+                            <input type="checkbox" checked>
+                            <span>By continuing I agree to the <a href="#">Terms of Service</a></span>
+                        </label>
+                    `
+                ]
+            },
+            {
+                instruction: '(Step 2) - Click the "Start" button to begin the registration.',
+                subSlides: [
+                    `
+                        <div class="phone-header-bar"><span>&#8592;</span><strong>Complete your information</strong></div>
+                        <div class="phone-checklist">
+                            <div class="phone-check-card">
+                                <span class="check-icon">ID</span>
+                                <div><strong>Step 1</strong><p>Capture your face for identity verification</p></div>
+                            </div>
+                            <div class="phone-check-card">
+                                <span class="check-icon">NRC</span>
+                                <div><strong>Step 2</strong><p>Take ID photo</p></div>
+                            </div>
+                            <div class="phone-check-card">
+                                <span class="check-icon">INFO</span>
+                                <div><strong>Step 3</strong><p>Input personal information</p></div>
+                            </div>
+                        </div>
+                        <label class="phone-check-row">
+                            <input type="checkbox" checked>
+                            <span>I agree to share or change any of my personal information with MAB Pay</span>
+                        </label>
+                        <button type="button" class="phone-action-btn" id="demo-start-btn">Start</button>
+                    `
+                ]
+            },
+            {
+                instruction: '(Step 3) - Take a selfie without glasses or a hat for ID verification.',
+                subSlides: [
+                    `
+                        <div class="phone-header-bar"><span>&#8592;</span><strong>Face Verification</strong></div>
+                        <div class="selfie-badge-box">
+                            <div class="selfie-avatar">NO HAT / NO GLASSES</div>
+                        </div>
+                        <p class="phone-small-note">
+                            Before taking a selfie, remove your glasses and/or hat and avoid excessive backlighting to capture your selfie automatically. If time expires, please ensure your face is in the frame and look directly into the camera.
+                        </p>
+                        <button type="button" class="phone-action-btn" id="demo-continue-btn">Continue</button>
+                    `
+                ]
+            },
+            {
+                instruction: '(Step 4) - Fill in the required information. NRC must be submitted as the primary ID and if the NRC is not clear, secondary ID (such as Social Security Card, Driving License, Civil Service Personnel ID, Immigration Recommendation Letter and Census List) can be additionally submitted.',
+                subSlides: [
+                    `
+                        <div class="phone-header-bar"><span>&#8592;</span><strong>ID Information</strong></div>
+                        <div class="phone-field-box"><label>Nationality</label><div>Myanmar</div></div>
+                        <div class="phone-field-box"><label>ID Type</label><div>NRC</div></div>
+                        <div class="phone-field-box">
+                            <label>NRC Photo</label>
+                            <div class="nrc-photo-row">
+                                <div class="nrc-slot">Front</div>
+                                <div class="nrc-slot">Back</div>
+                            </div>
+                        </div>
+                        <div class="phone-field-box"><label>NRC Number</label><div class="nrc-num-row"><span>12/</span><span>YAKANA(N)</span><span>123456</span></div></div>
+                        <div class="phone-field-box"><label>Last No</label><div>&nbsp;</div></div>
+                        <p class="phone-tiny-note">Please upload the secondary ID photo if the information on your NRC or Passport is not clear.</p>
+                        <button type="button" class="phone-action-btn disabled">Next</button>
+                    `,
+                    `
+                        <div class="phone-header-bar"><span>&#8592;</span><strong>Secondary ID Type</strong></div>
+                        <div class="secondary-id-list">
+                            <div class="sec-id-item"><span>Social Security Card</span><span>&#9711;</span></div>
+                            <div class="sec-id-item"><span>Driving License</span><span>&#9711;</span></div>
+                            <div class="sec-id-item"><span>Civil Service Personnel ID</span><span>&#9711;</span></div>
+                            <div class="sec-id-item"><span>Immigration Recommendation Letter</span><span>&#9711;</span></div>
+                            <div class="sec-id-item"><span>Census List</span><span>&#9711;</span></div>
+                        </div>
+                    `
+                ]
+            },
+            {
+                instruction: '(Step 5) - Click "Next" after adding the required personal information.',
+                subSlides: [
+                    `
+                        <div class="phone-header-bar"><span>&#8592;</span><strong>Personal Information</strong></div>
+                        <div class="phone-field-box"><label>Phone Number</label><div>099841234</div></div>
+                        <div class="phone-field-box"><label>Full Name (as appeared on ID/Passport)</label><div>&nbsp;</div></div>
+                        <div class="phone-field-box"><label>Gender</label><div>Please select &#8250;</div></div>
+                        <div class="phone-field-box"><label>Date of Birth</label><div>Please select &#8250;</div></div>
+                        <div class="phone-field-box"><label>Employment</label><div>Please select &#8250;</div></div>
+                        <div class="phone-field-box"><label>State/Division</label><div>Please select &#8250;</div></div>
+                        <div class="phone-field-box"><label>Township</label><div>&nbsp;</div></div>
+                        <button type="button" class="phone-action-btn disabled">Next</button>
+                    `
+                ]
+            },
+            {
+                instruction: '(Step 6) - Enter the 6-digit PIN number that you want to save for your MAB Pay account. Please avoid setting easily guessed numbers such as your birthday or NRC number as your PIN. Do not share your 6-digit PIN numbers with anyone.',
+                subSlides: [
+                    `
+                        <div class="phone-header-bar"><span>&#8592;</span><strong>Set your PIN</strong></div>
+                        <p class="phone-small-note">Please create a 6-digit PIN to open your account.</p>
+                        <p class="phone-tiny-note">Note: please avoid PIN as a secret to avoid money loss.</p>
+                        <div class="pin-boxes">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <button type="button" class="phone-action-btn disabled">Confirm</button>
+                    `
+                ]
+            },
+            {
+                instruction: '(Step 7) - Re-enter your PIN Number to confirm.',
+                subSlides: [
+                    `
+                        <div class="phone-header-bar"><span>&#8592;</span><strong>Re-enter PIN</strong></div>
+                        <p class="phone-small-note">Please re-enter your PIN to confirm.</p>
+                        <p class="phone-tiny-note">Note: please avoid PIN as a secret to avoid money loss.</p>
+                        <div class="pin-boxes">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <button type="button" class="phone-action-btn disabled">Confirm</button>
+                    `
+                ]
+            },
+            {
+                instruction: '(Step 8) - MAB Pay will check the submitted information, and if that information is correct, you will be able to start using your MAB Pay account within 4 to 5 working days.',
+                subSlides: [
+                    `
+                        <div class="home-mock-top">
+                            <strong>MAB Pay</strong>
+                            <span>MMQR &#9635;</span>
+                        </div>
+                        <div class="home-mock-grid">
+                            <div class="home-mini-tile">Scan</div>
+                            <div class="home-mini-tile">Top Up</div>
+                            <div class="home-mini-tile">Transfer</div>
+                            <div class="home-mini-tile">Bank Account</div>
+                            <div class="home-mini-tile">Cash In</div>
+                            <div class="home-mini-tile">Cash Out</div>
+                            <div class="home-mini-tile">Gift Card</div>
+                            <div class="home-mini-tile">Bill Payment</div>
+                            <div class="home-mini-tile">Mini Apps</div>
+                        </div>
+                        <div class="home-mock-banner">MAB Bank &amp; MMQR Ready</div>
+                    `
+                ]
+            }
+        ];
+
+        function renderSubDots(count) {
+            if (!subDotsEl) return;
+            if (count <= 1) {
+                subDotsEl.innerHTML = '';
+                return;
+            }
+            subDotsEl.innerHTML = Array.from({ length: count }, (_, idx) =>
+                `<button type="button" class="reg-sub-dot ${idx === activeSubSlide ? 'active' : ''}" data-sub="${idx}" aria-label="Sub screen ${idx + 1}"></button>`
+            ).join('');
+
+            subDotsEl.querySelectorAll('.reg-sub-dot').forEach((dot) => {
+                dot.addEventListener('click', () => {
+                    activeSubSlide = Number(dot.dataset.sub);
+                    renderRegistrationStep(activeStep, false);
+                });
+            });
+        }
+
+        function bindInnerPhoneActions() {
+            const startBtn = document.getElementById('demo-start-btn');
+            const continueBtn = document.getElementById('demo-continue-btn');
+            if (startBtn) startBtn.addEventListener('click', () => renderRegistrationStep(activeStep + 1, true));
+            if (continueBtn) continueBtn.addEventListener('click', () => renderRegistrationStep(activeStep + 1, true));
+        }
+
+        function renderRegistrationStep(stepIndex, resetSubSlide = true) {
+            const totalSteps = stepsData.length;
+            activeStep = ((stepIndex % totalSteps) + totalSteps) % totalSteps;
+            if (resetSubSlide) activeSubSlide = 0;
+
+            stepItems.forEach((item, idx) => {
+                item.classList.toggle('active', idx === activeStep);
+                item.classList.toggle('completed', idx < activeStep);
+            });
+
+            const current = stepsData[activeStep];
+            stepTextEl.textContent = current.instruction;
+            phoneScreenEl.innerHTML = current.subSlides[activeSubSlide] || current.subSlides[0];
+
+            renderSubDots(current.subSlides.length);
+            bindInnerPhoneActions();
+        }
+
+        stepItems.forEach((item, idx) => {
+            item.addEventListener('click', () => renderRegistrationStep(idx, true));
+        });
+
+        if (prevBtn) prevBtn.addEventListener('click', () => renderRegistrationStep(activeStep - 1, true));
+        if (nextBtn) nextBtn.addEventListener('click', () => renderRegistrationStep(activeStep + 1, true));
+
+        renderRegistrationStep(0, true);
+    })();
+</script>
+</body>
+</html>
